@@ -1,12 +1,14 @@
 # Delta Parallel Robot - Trajectory Planning
 
-<p align="right">
+<p align="center">
   <a href="https://doi.org/10.48550/arXiv.2612.33169">
     <img src="https://zenodo.org/badge/DOI/10.48550/arXiv.2612.33169.svg" alt="DOI">
   </a>
 </p>
 
-![delta robot](https://www.linearmotiontips.com/wp-content/uploads/2016/01/Delta-Robot-Diagram.jpg)
+
+<img align="center" src="https://www.linearmotiontips.com/wp-content/uploads/2016/01/Delta-Robot-Diagram.jpg">
+
 
 for the complete report on the theory of delta parallel robot please refer to [my internship report](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/report.pdf)
 this will be a step by step demonstration of how I experimented the different methods of trajectory planning for a Delta Parallel robot End-Effector
