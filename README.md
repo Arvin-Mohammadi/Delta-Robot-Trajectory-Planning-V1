@@ -1,11 +1,11 @@
 # Delta Parallel Robot - Trajectory Planning
 
-<p align="center">
-  <a href="https://doi.org/10.48550/arXiv.2612.33169">
-    <img src="https://zenodo.org/badge/DOI/10.48550/arXiv.2612.33169.svg" alt="DOI">
-  </a>
-</p>
-
+> Experimental Study of Trajectory Planning for Positional Accuracy in Delta Parallel Robot
+> <p align="center">
+>   <a href="https://doi.org/10.48550/arXiv.2612.33169">
+>     <img src="https://img.shields.io/badge/DOI-10.48550%2FarXiv.2612.33169-1f6feb?style=for-the-badge&logo=arxiv&logoColor=white" alt="DOI" height="44">
+>   </a>
+> </p>
 
 <img align="right" src="https://www.linearmotiontips.com/wp-content/uploads/2016/01/Delta-Robot-Diagram.jpg">
 
