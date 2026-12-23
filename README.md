@@ -1,11 +1,39 @@
-# Delta Parallel Robot - Trajectory Planning
+# Delta Robot Kinematics
 
-> Experimental Study of Trajectory Planning for Positional Accuracy in Delta Parallel Robot
-> <p align="center">
->   <a href="https://doi.org/10.48550/arXiv.2612.33169">
->     <img src="https://img.shields.io/badge/DOI-10.48550%2FarXiv.2612.33169-1f6feb?style=for-the-badge&logo=arxiv&logoColor=white" alt="DOI" height="44">
->   </a>
-> </p>
+</br>
+
+<table>
+<thead>
+<tr>
+<th align="left" width="1500">Paper</th>
+<th align="center" width="650">DOI / Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Delta Robot Trajectory Planning Experimental Study for Positional Accuracy</td>
+<td align="center"><a href="https://doi.org/10.48550/arXiv.2612.33169">10.48550/arXiv.2612.33169</a></td>
+</tr>
+<tr>
+<td align="left">Experimental Study on The Pick-and-Place Operation of a 3-DOF Delta Robot</td>
+<td align="center"><a href="https://doi.org/10.1109/ICEE59167.2023.10334699">10.1109/ICEE59167.2023.10334699</a></td>
+</tr>
+<tr>
+<td align="left">Generating a General Culturing Microorganism Pattern Using a Delta Robot</td>
+<td align="center"><a href="https://doi.org/10.1109/ICRoM60803.2023.10412424">10.1109/ICRoM60803.2023.10412424</a></td>
+</tr>
+<tr>
+<td align="left">Experimental Study on Automated Pipette Filling Using Delta Robot</td>
+<td align="center"><a href="https://doi.org/10.1016/j.slast.2026.100495">10.1016/j.slast.2026.100495</a></td>
+</tr>
+<tr>
+<td align="left">Experimental Study on Autonomous Food Packaging with the Delta Robot</td>
+<td align="center"><a href="https://doi.org/10.1109/ICEE63041.2024.10667740">10.1109/ICEE63041.2024.10667740</a></td>
+</tr>
+</tbody>
+</table>
+
+</br>
 
 <img align="right" src="https://www.linearmotiontips.com/wp-content/uploads/2016/01/Delta-Robot-Diagram.jpg">
 
