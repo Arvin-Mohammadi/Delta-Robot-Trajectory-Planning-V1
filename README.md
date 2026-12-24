@@ -35,21 +35,11 @@
 
 </br>
 
-<img align="right" src="https://www.linearmotiontips.com/wp-content/uploads/2016/01/Delta-Robot-Diagram.jpg" style="width: 50%;">
-
-for the complete report on the theory of delta parallel robot please refer to [my internship report](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/report.pdf)
-this will be a step by step demonstration of how I experimented the different methods of trajectory planning for a Delta Parallel robot End-Effector
-
-<br><br><br>
-<br><br><br>
-<br><br><br>
-<br><br><br>
-
 # Inverse and Forward Kinematics
 
-<img align="right" src="https://i.ibb.co/cc29GYf/Delta-robot-kin.png" style="width: 50%;">
+<img align="right" src="https://github.com/user-attachments/assets/c7e1b68f-ebcc-4294-b9e3-4ec0657a5529" style="width: 50%;">
 
-<img align="right" src="https://i.ibb.co/VVVQfkF/Delta-robot-kin-2.png" style="width: 50%;">
+<img align="right" src="https://github.com/user-attachments/assets/ddcef299-3920-42ea-ae3d-cb8c6868c4c0" style="width: 50%;">
 
 When it comes to robot kinematics there are two fundamental questions that you are required to answer. Given a specific location in the real world, what values should my robot's joint be set to in order to get the End-Effector there? This is called Inverse Kinematics. And given the setting of my joints, where is my EE in real world coordinates? This is called Forward Kinematics. The Delta robot is a 3-DOF robot that consists of two parallel platforms. One of them, which we call the EE platform, is capable of moving and the other one, which we call base platform, is not capable of that.
 
@@ -61,101 +51,90 @@ $$\overrightarrow{(O O')} + \overrightarrow{(O' C_i)} = \overrightarrow{(O A_i)}
 
 - Forward Kinematics: for forward kinematics it, the equation number 1 is solved for $p_x, p_y, p_z$ (position of the EE) with respect to other variables (which is a much easier problem that IK)
 
-you can see my [python implementation of IK](https://github.com/ArthasMenethil-A/Delta_Robot/tree/main/inverse%20and%20forward%20kinematics):
-
-- [method 1](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_1.py)
-- [method 2](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_2.py)
-
 <br><br><br>
 <br><br><br>
 <br><br><br>
 <br><br><br>
 
-# MOTION PLANNING POINT-TO-POINT MOVEMENT
+# Motion Planning with Polynomial Interpolation
 
-this section is dedicated to answer how should you go about writing a code for point to point movement (moving the EE from point 1 to point 2 in 3d space )
+this section is dedicated to answer how should you go about writing a code for point to point movement (moving the EE from point 1 to point 2 in 3d space). The first method is called 3-4-5 Polynomial Interpolation. In order to represent each joint motion, a fifth-order polynomial $s(\tau)$ is used here. meaning that, if $\theta_0$ and $\theta_1$ and the corresponding time instants of $t_0$ and $t_1$ are given, the path between them can be interpolated by use of a fifth order polynomial that outputs a predicted $\theta_{pred}(t)$ that $t \ \in \ [t_0, \ t_1]$. the polynomial is shown in the following form:
 
-## 3-4-5 Polynomial Interpolation
-
-In order to represent each joint motion, a fifth-order polynomial $s(\tau)$ is used here. meaning that, if $\theta_0$ and $\theta_1$ and the corresponding time instants of $t_0$ and $t_1$ are given, the path between them can be interpolated by use of a fifth order polynomial that outputs a predicted $\theta_{pred}(t)$ that $t \ \in \ [t_0, \ t_1]$
-
-### Theory
-
-the polynomial is shown in the following form
 $$s(\tau) = a\tau^5 + b\tau^4 + c\tau^3 + d\tau^2 + e\tau + f$$
+
 such that
+
 $$0 \leq s \leq 1 \quad 0 \leq \tau \leq 1$$
+
 and
+
 $$\tau = \frac{t}{T}$$
+
 we will thus aim at a normal polynomial that, upon scaling both its argument and the polynomial itself, will allow us to represent each of the joint variables $\theta_j$ throughout its range of motion so that:
+
 $$\theta(t) = \theta_I + (\theta_F - \theta_I)s(\tau)$$
+
 and $\frac{d \theta}{dt}, \ \frac{d^2 \theta}{d t^2}, \ \frac{d^3 \theta}{d t^3}$ are calculated by defferentiating the above formula
-with the boundary conditions at
+with the boundary conditions at: 
+
 $$s(0), \ s^\prime (0), \ s^{\prime \prime} (0), \ s(1), \ s^\prime (1), \ s^{\prime \prime} (0)$$
 
-### python implementation
+A similar method to 3-4-5 Interpolation is the 4-5-6-7 Polynomial Interpolation which uses a 7th degree polynomial instead. The problem with 3-4-5 polynomial is that the jerk at the boundary can't be set to zero. With the steps similar to the last section and the added boundary conditions of $s^{\prime \prime \prime}(0), \ s^{\prime \prime \prime}(1)$ we solve the system of question generated from the boundary conditions.
 
-- POINT TO POINT MOVEMENT (3-4-5 polynomial):
-  moveing from point to point in the direction desired --> [trajectory_planning_345.py](<https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/point%20to%20point%20movement%20(python)/trajectory_planning_345.py>)
+<br>
 
-![345 point-to-point](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/345%20point-to-point.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/b8e48e85-def9-428e-98ba-4a5acd2ec76f" alt="345" width="100%">
+      <br>
+      <sub>3-4-5 Polynomial Interpolation</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/f9114033-1acd-459f-8fee-c2fcca246abd" alt="4567" width="100%">
+      <br>
+      <sub>4-5-6-7 Polynomial Interpolation</sub>
+    </td>
+  </tr>
+</table>
 
-## 4-5-6-7 Polynomial Interpolation
+<br>
 
-The problem with 3-4-5 polynomial is that the jerk at the boundary can't be set to zero, for this problem we use a higher degree of polynomial, namely, 7-th deg polynomial.
+# Motion Planning with Trapezoidal Method
 
-### Theory
+In Trapezoidal method we have 3 phases, constant positive acceleration, constant velocity, and finally constant negative acceleration:
 
-with the steps similar to the last section and the added boundary conditions of $s^{\prime \prime \prime}(0), \ s^{\prime \prime \prime}(1)$
-we solve the system of question generated from the boudary conditions.
+```math
+$$
+V(t) =
+\begin{cases}
+a\,t, & 0 \le t \le T_a \\[4pt]
+V_{\max}, & T_a \le t \le T - T_a \\[4pt]
+-a\,t, & T - T_a \le t \le T
+\end{cases}
+$$
+```
 
-### python implementation
+<br>
 
-- POINT TO POINT MOVEMENT (4-5-6-7 polynomial):
-  we repeat what we've done for sub-step 2 but with a 7th order polynomial --> [trajectory_planning_4567.py](<https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/point%20to%20point%20movement%20(python)/trajectory_planning_4567.py>)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/fffd9945-42f7-4996-9171-2d32577544d6" width="100%">
+      <br>
+      <sub>Numerical Generation</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/ba9e5c63-5652-496e-ac13-35214579f813" width="100%">
+      <br>
+      <sub>Reference Diagram</sub>
+    </td>
+  </tr>
+</table>
 
-![4567 point-to-point](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/4567%20point-to-point.png)
+<br>
 
-### Source
-
-3-4-5 polynomial and 4-5-6-7 polynomial point to point movement, you can learn about this in the book ["Fundamentals of Robotic
-Mechanical Systems, theory, methods, and Algorithms, Fourth Edition by Jorge Angeles - chapter 6"](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/Angles_a3hfp_Fundamentals_of_Robotic.pdf)
-
-## Trapezoidal point to point movement
-
-In Trapezoidal method we have 3 phases,
-
-- Phase 1: constant positive acceleration
-- Phase 2: constant velocity
-- Phase 3: constant negetive acceleration
-
-$V = a.t \quad for \quad 0 \leq t \leq T_a$ <br />
-$V = V_{max} \quad for \quad T_a \leq t \leq T - T_a$ <br />
-$V = -a.t \quad for \quad T-T_a \leq t \leq T$ <br />
-
-![trapezoidal point to point diagram](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/trapezoidal%20point%20to%20point%20diagram.png)
-
-### Pytohn implementation
-
-you can find the codes related to trapezoidal point to poitn movement in [this source code](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/trapezoidal/point_to_points_trapezoidal.py)
-
-This is the resultant plot:
-
-![trapezoidal point-to-point](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/trapezoidal%20point-to-point.png)
-
-## S-Curve
-
-as a concept, s-curve is the better version of trapezoidal. strictly speaking, it has seven phases instead of three. as explained blow in mathemathis terms:
-
-$a = J.t \quad for \quad T_0 \leq t \leq T_1$ <br />
-$a = a_{max} \quad for \quad T_1 \leq t \leq T_2$ <br />
-$a = J(T_3 - t) \quad for \quad T_2 \leq t \leq T_3$ <br />
-$a = 0 \quad for \quad T_3 \leq t \leq T_4$ <br />
-$a = -J(t - T_4) \quad for \quad T_4 \leq t \leq T_5$ <br />
-$a = -a_{max} \quad for \quad T_5 \leq t \leq T_6$ <br />
-$a = -J(T_7 - t) \quad for \quad T_6 \leq t \leq T_7$ <br />
-
-# MOTION PLANNING MULTI-POINT MOVEMENT
+# Motion Planning with Cubic Spline 
 
 this section is dedicated to planning out a specific trajectory for the robot to go through
 
@@ -248,6 +227,12 @@ further explanation in the following pdf that i've written according the mention
 in the [python code](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_1.py) i've written `base_radius` and `EE_radius` as the variables but they are not really the radius, they are the triangle sides (shown in the figure above) the method 2 also have this problem
 
 # INVERSE KINEMATICS METHOD 2
+
+
+### Source
+
+3-4-5 polynomial and 4-5-6-7 polynomial point to point movement, you can learn about this in the book ["Fundamentals of Robotic
+Mechanical Systems, theory, methods, and Algorithms, Fourth Edition by Jorge Angeles - chapter 6"](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/Angles_a3hfp_Fundamentals_of_Robotic.pdf)
 
 in [this file](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_2.py) `get_theta_ij()` method, returns the IK answer which is angle $\theta$ of the actuator joints
 
