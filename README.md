@@ -35,52 +35,41 @@
 
 </br>
 
-<img align="right" src="https://www.linearmotiontips.com/wp-content/uploads/2016/01/Delta-Robot-Diagram.jpg">
-
+<img align="right" src="https://www.linearmotiontips.com/wp-content/uploads/2016/01/Delta-Robot-Diagram.jpg" style="width: 50%;">
 
 for the complete report on the theory of delta parallel robot please refer to [my internship report](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/report.pdf)
 this will be a step by step demonstration of how I experimented the different methods of trajectory planning for a Delta Parallel robot End-Effector
 
-Overview: 
-- Inverse and Forward Kinematics 
-- Motion Planning (Point-To-Point)
-    - 3-4-5 Polynomial interpolation 
-    - 4-5-6-7 Polynomial interpolation 
-    - Trapeoidal
-- Motion Planning (Multi-Point)
-    - cubic-spline
-    - Trapezoidal 
-    - Jacobian (incomplete)
+<br><br><br>
+<br><br><br>
+<br><br><br>
+<br><br><br>
+
+# Inverse and Forward Kinematics
 
 
-# INVERSE AND FORWARD KINEAMTICS
-with trajectory planning there are two fundemental questions we need an answer for:
-1. given a specific location in the real world, what values should my robot's joint be set to in order to get the End-Effector there? (inverse kinematics)
-2. given the setting of my joints, where is my EE in real world coordinates? (forward kinematics)
+<img align="right" src="https://i.ibb.co/cc29GYf/Delta-robot-kin.png" style="width: 50%;">
 
-### Theory
-![delta robot kinemtaics figure 1](https://i.ibb.co/cc29GYf/Delta-robot-kin.png) ![delta robot kinemtaics figure 2](https://i.ibb.co/VVVQfkF/Delta-robot-kin-2.png)
+<img align="right" src="https://i.ibb.co/VVVQfkF/Delta-robot-kin-2.png" style="width: 50%;">
 
-The Delta robot is a 3-DOF robot that consists of two parallel platforms. One of them, which we call the EE platform, is capable of moving and the other one, which we call base platform, is not capable of that. These two platforms are connected with three arms. Each arm has one pin and two universal joints (as shown in the figure) that connect two solid rods. The rod which is connected to base platform by the pin, is called the active rod, and the other one is called the passive rod. The center of the base and EE platforms are marked as $O$ and $O'$ respectively.  The pin is denoted as A, the universal joint connecting the passive and active rods, is denoted as B. The universal joint connecting the EE platform and the passive rod is denoted as C. 
+When it comes to robot kinematics there are two fundamental questions that you are required to answer. Given a specific location in the real world, what values should my robot's joint be set to in order to get the End-Effector there? This is called Inverse Kinematics. And given the setting of my joints, where is my EE in real world coordinates? This is called Forward Kinematics. The Delta robot is a 3-DOF robot that consists of two parallel platforms. One of them, which we call the EE platform, is capable of moving and the other one, which we call base platform, is not capable of that. 
 
-$\overrightarrow{(O O')} + \overrightarrow{(O' C_i)} = \overrightarrow{(O A_i)} + \overrightarrow{(A_i B_i)} + \overrightarrow{(B_i C_i)}$ (Equation 1)
+These two platforms are connected with three arms. Each arm has one pin and two universal joints (as shown in the figure) that connect two solid rods. The rod which is connected to base platform by the pin, is called the active rod, and the other one is called the passive rod. The center of the base and EE platforms are marked as $O$ and $O'$ respectively.  The pin is denoted as A, the universal joint connecting the passive and active rods, is denoted as B. The universal joint connecting the EE platform and the passive rod is denoted as C. 
 
-- IK: so you'll need to solve this equation and find $\theta_{ij}$ with respect to the other variables. this will solve the inverse kinematics problem. $\theta_{1j}$ are the angles of the actuator joints.
-- FK: for forward kinematics it, the equation number 1 is solved for $p_x, p_y, p_z$ (position of the EE) with respect to other variables (which is a much easier problem that IK) 
+$$\overrightarrow{(O O')} + \overrightarrow{(O' C_i)} = \overrightarrow{(O A_i)} + \overrightarrow{(A_i B_i)} + \overrightarrow{(B_i C_i)}$$ (Equation 1)
 
-### References 
-- here's a [good playlist](https://www.youtube.com/playlist?list=PLjx2FAhpTe3FGbcjBbxlhf56qVR0XbVNO) for learning FK and IK
+- Inverse Kinematics: so you'll need to solve this equation and find $\theta_{ij}$ with respect to the other variables. this will solve the inverse kinematics problem. $\theta_{1j}$ are the angles of the actuator joints.
 
-- [Delta Robot Inverse Kinematics](https://sites.google.com/site/deltarobotberkeley/how-it-works)
+- Forward Kinematics: for forward kinematics it, the equation number 1 is solved for $p_x, p_y, p_z$ (position of the EE) with respect to other variables (which is a much easier problem that IK) 
 
-- [Delta Robot Inverse Kinematics method 1](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/Inverse%20Kinematics%20(Delta%20Robot).pdf)
-
-- [Delta Robot Inverse Kinematics method 2](https://www.researchgate.net/publication/242073945_Delta_robot_Inverse_direct_and_intermediate_Jacobians)
-
-### Python implementation
 you can see my [python implementation of IK](https://github.com/ArthasMenethil-A/Delta_Robot/tree/main/inverse%20and%20forward%20kinematics):
 - [method 1](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_1.py)
 - [method 2](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_2.py)
+
+<br><br><br>
+<br><br><br>
+<br><br><br>
+<br><br><br>
 
 # MOTION PLANNING POINT-TO-POINT MOVEMENT
 this section is dedicated to answer how should you go about writing a code for point to point movement (moving the EE from point 1 to point 2 in 3d space )
@@ -223,4 +212,13 @@ further explanation in the following pdf that i've written according the mention
 ### python implementation
 
 - [jacobian file: IK, FK, jacobian matrix calculation](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_2.py)
+
+### References 
+- here's a [good playlist](https://www.youtube.com/playlist?list=PLjx2FAhpTe3FGbcjBbxlhf56qVR0XbVNO) for learning FK and IK
+
+- [Delta Robot Inverse Kinematics](https://sites.google.com/site/deltarobotberkeley/how-it-works)
+
+- [Delta Robot Inverse Kinematics method 1](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/Inverse%20Kinematics%20(Delta%20Robot).pdf)
+
+- [Delta Robot Inverse Kinematics method 2](https://www.researchgate.net/publication/242073945_Delta_robot_Inverse_direct_and_intermediate_Jacobians)
 
