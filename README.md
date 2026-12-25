@@ -53,8 +53,6 @@ $$\overrightarrow{(O O')} + \overrightarrow{(O' C_i)} = \overrightarrow{(O A_i)}
 
 <br><br><br>
 <br><br><br>
-<br><br><br>
-<br><br><br>
 
 <img width=100% src="https://github.com/user-attachments/assets/0002a53b-8913-4f4a-a161-407d3cda5884" />
 
