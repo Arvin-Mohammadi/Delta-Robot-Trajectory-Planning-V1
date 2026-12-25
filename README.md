@@ -56,7 +56,7 @@ $$\overrightarrow{(O O')} + \overrightarrow{(O' C_i)} = \overrightarrow{(O A_i)}
 <br><br><br>
 <br><br><br>
 
-<img width="3792" height="2124" alt="image" src="https://github.com/user-attachments/assets/0002a53b-8913-4f4a-a161-407d3cda5884" />
+<img width=100% src="https://github.com/user-attachments/assets/0002a53b-8913-4f4a-a161-407d3cda5884" />
 
 <br>
 
@@ -146,7 +146,7 @@ a very common method to obtain trajectories with a continuous velocity profile i
 
 <br>
 
-<img width="1282" height="729" alt="Trapezoidal through a sequence of points" src="https://github.com/user-attachments/assets/9f54ec55-12fa-40b6-a65d-cf4b969c1d1f" />
+<img width=100% alt="Trapezoidal through a sequence of points" src="https://github.com/user-attachments/assets/9f54ec55-12fa-40b6-a65d-cf4b969c1d1f" />
 
 <br>
 
@@ -154,7 +154,7 @@ To achieve something like this first we need to initiate a form of velocity prfi
 
 <br>
 
-<img width="800" height="800" alt="trapezoidal multi-point unmodified" src="https://github.com/user-attachments/assets/7db5861c-7660-4850-88d3-30555e784c54" />
+<img width=100% alt="trapezoidal multi-point unmodified" src="https://github.com/user-attachments/assets/7db5861c-7660-4850-88d3-30555e784c54" />
 
 <br>
 
