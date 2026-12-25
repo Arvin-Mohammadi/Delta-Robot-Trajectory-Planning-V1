@@ -56,6 +56,14 @@ $$\overrightarrow{(O O')} + \overrightarrow{(O' C_i)} = \overrightarrow{(O A_i)}
 <br><br><br>
 <br><br><br>
 
+<img width="3792" height="2124" alt="image" src="https://github.com/user-attachments/assets/0002a53b-8913-4f4a-a161-407d3cda5884" />
+
+<br>
+
+in the python code i've written `base_radius` and `EE_radius` as the variables but they are not really the radius, they are the triangle sides (shown in the figure above) 
+
+<br>
+
 # Motion Planning with Polynomial Interpolation
 
 this section is dedicated to answer how should you go about writing a code for point to point movement (moving the EE from point 1 to point 2 in 3d space). The first method is called 3-4-5 Polynomial Interpolation. In order to represent each joint motion, a fifth-order polynomial $s(\tau)$ is used here. meaning that, if $\theta_0$ and $\theta_1$ and the corresponding time instants of $t_0$ and $t_1$ are given, the path between them can be interpolated by use of a fifth order polynomial that outputs a predicted $\theta_{pred}(t)$ that $t \ \in \ [t_0, \ t_1]$. the polynomial is shown in the following form:
@@ -134,66 +142,69 @@ $$
 
 <br>
 
+a very common method to obtain trajectories with a continuous velocity profile is to use linear motions with parabolic blends, characterized therefore by the typical trapezoidal velocity profiles.
+
+<br>
+
+<img width="1282" height="729" alt="Trapezoidal through a sequence of points" src="https://github.com/user-attachments/assets/9f54ec55-12fa-40b6-a65d-cf4b969c1d1f" />
+
+<br>
+
+To achieve something like this first we need to initiate a form of velocity prfile and then modify it. If the method from point to point trapezoidal movement is used directly for multi-point, velocity becomes zero quite often and in every pre-defined point in the path, which is not acceptable. this kind of behaviour can be seen in the plot below:
+
+<br>
+
+<img width="800" height="800" alt="trapezoidal multi-point unmodified" src="https://github.com/user-attachments/assets/7db5861c-7660-4850-88d3-30555e784c54" />
+
+<br>
+
+Upon processing the basic trapezoidal trajectory the result is illustrated in the two examples below:
+
+<br>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/7765bf0d-88eb-4ae9-9e87-4ae57bcae618" width="100%">
+      <br>
+      <sub>Example of Trapezoidal Multi-Point Modified</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/8649395d-59d8-430a-9c0a-d5b30a380e87" width="100%">
+      <br>
+      <sub>Example of Trapezoidal Multi-Point Modified</sub>
+    </td>
+  </tr>
+</table>
+
+<br>
+
 # Motion Planning with Cubic Spline 
 
-this section is dedicated to planning out a specific trajectory for the robot to go through
+this section is dedicated to planning out a specific path for the robot to go through with more than two points. One way of interpolating a path of $n+1$ points in space, is by a polynomial of degree $n$. This way might work for 3 or 4 points, but fir higer degree polynomials it can be very computationally expensive. Another way which is much better in terms of computational power needed, is using $n$ polynomials of degree $p$ that $p << n$. The overall function $s(t)$ defined in this manner is called a spline of degree $p$.
 
-## Cubic-spline
+<br>
 
-one way of interpolating a path of $n+1$ points in space, is by a polynomial of degree $n$. This way might work for 3 or 4 points, but fir higer degree polynomials it can be very computationally expensive. Another way which is much better in terms of computational power needed, is using $n$ polynomials of degree $p$ that $p << n$. The overall function $s(t)$ defined in this manner is called a spline of degree $p$.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/274aee4d-2df2-44af-ba59-e635920a367b" width="100%">
+      <br>
+      <sub>Cubic Spline with Assigned Initial and Final Velocities</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/374cc0b0-91a8-4c7f-a98d-11e14206f07a" width="100%">
+      <br>
+      <sub>Cubic Spline with Assigned Initial and Final Velocities and Acceleration</sub>
+    </td>
+  </tr>
+</table>
 
-### python implementation
+<br>
 
-- CIRCLE MOVEMENT:
-  cubic spline with assigned initial and final velocities --> [trajectory_planing_cubic_spline.py](<https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/trajectory%20planning%20-%20cubic%20splin%20(python)/trajectory_planning_cubic_spline.py>)
+# Jacobian
 
-Computation of the coefficient for assigned initial and final velocities plot:
-
-![cubic-spline](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/cubic-spline.png)
-
-- CIRCLE MOVEMENT:
-  cubic spline with assigned initial and final velocities and acceleration --> [trajectory_planing_cubic_spline_4.4.4.py](<https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/trajectory%20planning%20-%20cubic%20splin%20(python)/trajectory_planning_cubic_spline_4.4.4.py>)
-
-Computation of the coefficient for assigned initial and final velocities and acceleration plot:
-
-![cubic-spline-2](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/cubic-spline-2.png)
-
-### source
-
-cubic spline (book Trajectory Planning for Automatix Machines and Robots by Luigi Biagiotti and Claudio Melchiorri)
-
-1. cubic spline with assigned initial and final velocities (part 4.4.1)
-2. cubic spline with assigned intial and final velocities and acceleration (part 4.4.4)
-3. smoothing cubic spline (part 4.4.5)
-
-## Trapezoidal - multi-points
-
-a very common method to obtain trajectoryies with a continuous velocity profile is to use linear motions with parabolic blends, characterized therefore by the typical trapezoidal velocity profiles.
-
-![Trapezoidal through a sequence of points](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/Trapezoidal%20through%20a%20sequence%20of%20points.png)
-
-To achieve something like this first we need to initiate a form of velocity prfile and then modify it
-
-### Python Implementation
-
-If the method from point to point trapezoidal movement is used directly for multi-point, velocity becomes zero quite often and in every pre-defined point in the path, which is not acceptable. this kind of behaviour can be seen in the plot below:
-
-![trapezoidal multi-point unmodified](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/trapezoidal%20multi-point%20unmodified.png)
-
-[\textbf{Theory and algorithm of modifying the velocity profile above}](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/report.pdf)
-
-after modifying this velocity profile we get the following plots:
-
-![trapezoidal multi-point modified 1](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/trapezoidal%20multi-point%20modified%201.png)
-![trapezoidal multi-point modified 2](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/raw_images/trapezoidal%20multi-point%20modified%202.png)
-
-## Jacobian
-
-The jacobian matrix relates velocity of EE to the velocity of actuator joints with the relation: $\vec{v} = J \dot{\vec{\theta}}$
-
-### theory
-
-for the IK we have the equations as followed
+The jacobian matrix relates velocity of EE to the velocity of actuator joints with the relation: $\vec{v} = J \dot{\vec{\theta}}$. For the IK we have the equations as followed
 
 - $p_x \cos(\Phi_i) - p_y \sin(\Phi_i) = R - r + a \cos(\theta_{1i}) + b \sin(\theta_{3i}) \cos(\theta_{2i} + \theta_{1i})$ (equation 1)
 - $p_x \sin(\Phi_i) + p_y \cos(\Phi_i) = b \cos(\theta_{3i})$ (equation 2)
@@ -201,39 +212,14 @@ for the IK we have the equations as followed
 
 from these equation we solve for $\theta_{ij}$ (solution of IK) and solve for $p_x, p_y, p_z$ (solution of FK)
 
-further explanation in the following pdf that i've written according the mentioned references: [jacobian, IK and FK](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/jacobian%20calculations.pdf)
+# References
 
-1. [what is Jacobian matrix and how it is calculated](https://www.sciencedirect.com/science/article/pii/S1877050918309876)
-2. [how jacobian matrix is used in delta robot trajectory palanning](http://jai.front-sci.com/index.php/jai/article/view/505)
-3. [detailed calculation and analysis of Jacobian matrix in delta robot](http://jai.front-sci.com/index.php/jai/article/view/505)
+- [41013 Robotics](https://www.youtube.com/playlist?list=PLjx2FAhpTe3FGbcjBbxlhf56qVR0XbVNO)
 
-### python implementation
+- [Delta Robot Inverse, Direct, and Intermediate Jacobians](https://www.researchgate.net/publication/242073945_Delta_robot_Inverse_direct_and_intermediate_Jacobians)
 
-- [jacobian file: IK, FK, jacobian matrix calculation](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_2.py)
+- Fundamentals of Robotic by Jorge Angeles
 
-### References
+- [Robotic Path Planning and Simulation by Jacobian Inverse](https://www.sciencedirect.com/science/article/pii/S1877050918309876)
 
-- here's a [good playlist](https://www.youtube.com/playlist?list=PLjx2FAhpTe3FGbcjBbxlhf56qVR0XbVNO) for learning FK and IK
-
-- [Delta Robot Inverse Kinematics](https://sites.google.com/site/deltarobotberkeley/how-it-works)
-
-- [Delta Robot Inverse Kinematics method 1](<https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/Inverse%20Kinematics%20(Delta%20Robot).pdf>)
-
-- [Delta Robot Inverse Kinematics method 2](https://www.researchgate.net/publication/242073945_Delta_robot_Inverse_direct_and_intermediate_Jacobians)
-
-# INVERSE KINEMATICS METHOD 1
-
-![IK](https://i.ibb.co/rGhpdxH/Cam-Scanner-08-18-2022-20-51.jpg)
-in the [python code](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_1.py) i've written `base_radius` and `EE_radius` as the variables but they are not really the radius, they are the triangle sides (shown in the figure above) the method 2 also have this problem
-
-# INVERSE KINEMATICS METHOD 2
-
-
-### Source
-
-3-4-5 polynomial and 4-5-6-7 polynomial point to point movement, you can learn about this in the book ["Fundamentals of Robotic
-Mechanical Systems, theory, methods, and Algorithms, Fourth Edition by Jorge Angeles - chapter 6"](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/theory/Angles_a3hfp_Fundamentals_of_Robotic.pdf)
-
-in [this file](https://github.com/ArthasMenethil-A/Delta_Robot/blob/main/inverse%20and%20forward%20kinematics/IK_method_2.py) `get_theta_ij()` method, returns the IK answer which is angle $\theta$ of the actuator joints
-
-# FORWARD KINEMATICS
+- [Trajectory Planning and Execution of Delta Robot](http://jai.front-sci.com/index.php/jai/article/view/505)
