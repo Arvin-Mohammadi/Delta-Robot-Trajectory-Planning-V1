@@ -51,8 +51,7 @@ $$\overrightarrow{(O O')} + \overrightarrow{(O' C_i)} = \overrightarrow{(O A_i)}
 
 - Forward Kinematics: for forward kinematics it, the equation number 1 is solved for $p_x, p_y, p_z$ (position of the EE) with respect to other variables (which is a much easier problem that IK)
 
-<br><br><br>
-<br><br><br>
+</br>
 
 <img width=100% src="https://github.com/user-attachments/assets/0002a53b-8913-4f4a-a161-407d3cda5884" />
 
